@@ -12,3 +12,10 @@ tmp-user-data/
 # OS files
 .DS_Store
 Thumbs.db
+
+node_modules/
+dist/
+release/
+out/
+native/build/
+
