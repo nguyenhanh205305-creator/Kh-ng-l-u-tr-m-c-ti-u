@@ -64,7 +64,7 @@ jobs:
         shell: pwsh
         run: |
           if (Test-Path package.json) {
-            npm run dist
+            npm run dist -- --publish never
           } else {
             throw "package.json not found"
           }
