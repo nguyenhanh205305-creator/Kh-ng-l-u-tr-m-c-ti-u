@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIVE VOCAL PRO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">V</span><strong>LIVE VOCAL PRO</strong></div>
+    <div class="youtube-controls">
+      <button id="ytBack" title="Quay lại">←</button>
+      <button id="ytHome">YouTube</button>
+      <button id="ytForward" title="Đi tới">→</button>
+      <button id="ytReload" title="Tải lại">↻</button>
+    </div>
+    <div class="status-capsules">
+      <span id="sampleRateBadge">48 kHz</span><span id="bufferBadge">128 samples</span><span id="cpu">DSP 0%</span>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <button class="nav active" data-target="home">⌂ Home</button>
+      <button class="nav" data-target="preset">Vocal Preset</button>
+      <button class="nav" data-target="effects">Voice Effect</button>
+      <button id="pluginManagerNav" class="nav" data-target="plugins">Plugin Manager</button>
+      <button id="audioSettings" class="nav">Audio Settings</button>
+    </nav>
+
+    <section class="panel mic-panel">
+      <h3>MIC INPUT</h3>
+      <div class="meter"><i id="micMeter"></i></div>
+      <label>Input gain <span id="inputGainValue">0.0 dB</span></label>
+      <input id="inputGain" type="range" min="-24" max="24" step="0.1" value="0">
+      <div class="device-info">
+        <label>Active device</label>
+        <div id="currentAudioDevice">Đang tải…</div>
+      </div>
+    </section>
+
+    <div class="engine-card">
+      <span id="engineDot"></span>
+      <div><strong>ENGINE</strong><small id="engineText">Đang chờ native DSP…</small></div>
+    </div>
+  </aside>
+
+  <aside class="right-panel">
+    <h2>VOICE CONTROL</h2>
+    <div id="modules"></div>
+    <button id="advanced">ADVANCED ›</button>
+  </aside>
+
+  <main class="lower-area">
+    <section id="pluginPanel" class="plugin-panel panel">
+      <div class="panel-title">
+        <div><h3>VST3 PLUGIN MANAGER</h3><small>Plugin bên ngoài được quét từ thư mục VST3 của Windows</small></div>
+        <button id="scanPlugins">SCAN VST3</button>
+      </div>
+      <div id="pluginList" class="plugin-list"><div class="empty">Chưa quét plugin VST3</div></div>
+    </section>
+
+    <section class="master-panel panel">
+      <h3>MASTER OUTPUT</h3>
+      <div class="stereo-meter"><div class="meter"><i id="leftMeter"></i></div><div class="meter"><i id="rightMeter"></i></div></div>
+      <label>Master <span id="masterGainValue">0.0 dB</span></label>
+      <input id="masterGain" type="range" min="-24" max="6" step="0.1" value="0">
+    </section>
+
+    <section class="shortcuts panel">
+      <h3>QUICK CONTROL</h3>
+      <button id="bypass">DSP BYPASS</button>
+      <button id="monitor">MONITOR ON</button>
+      <button id="muteMusic">MUSIC MUTE</button>
+    </section>
+  </main>
+
+  <footer>
+    <select id="preset">
+      <option>Ballad Vocal</option><option>Bright Pop</option><option>Warm Vocal</option>
+      <option>Remix Vocal</option><option>Bolero Vocal</option><option>Natural Vocal</option>
+    </select>
+    <div class="dsp-state"><span id="footerDot"></span><span id="footerStatus">DSP đang hoạt động ẩn bên trong</span></div>
+  </footer>
+
+  <div id="audioSettingsModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="audioSettingsTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-content">
+      <div class="modal-header"><div><h3 id="audioSettingsTitle">Audio Settings</h3><p>Chọn driver, cổng micro và cổng nghe của sound card.</p></div><button id="closeAudioSettingsX" class="icon-button">×</button></div>
+      <div id="audioSettingsStatus" class="settings-status">Sẵn sàng</div>
+      <div class="settings-grid">
+        <label class="field full"><span>Driver Type</span><select id="driverType"></select></label>
+        <label class="field full"><span>Input Device / Microphone</span><select id="audioInputDevice"></select></label>
+        <label class="field full"><span>Output Device / Headphones</span><select id="audioOutputDevice"></select></label>
+        <label class="field"><span>Sample Rate</span><select id="sampleRate"></select></label>
+        <label class="field"><span>Buffer Size</span><select id="bufferSize"></select></label>
+        <div class="channel-card"><span>Input Channels</span><strong id="inputChannels">0</strong></div>
+        <div class="channel-card"><span>Output Channels</span><strong id="outputChannels">0</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="refreshDevices">Refresh Devices</button>
+        <button id="testAudio">Test Audio</button>
+        <button id="applyAudioSettings" class="primary">Apply</button>
+        <button id="closeAudioSettings">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

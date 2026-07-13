@@ -1,0 +1,43 @@
+{
+  "name": "live-vocal-pro",
+  "version": "0.1.0",
+  "description": "Standalone Windows karaoke and real-time vocal processing host",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "dev": "electron .",
+    "build:native": "cmake -S native -B native/build -A x64 && cmake --build native/build --config Release",
+    "smoke-test": "node run-smoke-test.js",
+    "dist": "npm run build:native && electron-builder --win nsis",
+    "pack": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^43.1.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.nhuttruong.livevocalpro",
+    "productName": "LIVE VOCAL PRO",
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/build/LiveVocalNative_artefacts/Release/LiveVocalNative.exe",
+        "to": "native/LiveVocalNative.exe"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "LIVE-VOCAL-PRO-${version}-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

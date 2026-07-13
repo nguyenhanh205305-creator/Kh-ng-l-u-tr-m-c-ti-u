@@ -1,0 +1,14 @@
+# Runtime / dependency directories
+node_modules/
+
+# Build output
+native/build/
+dist/
+
+# Temporary files
+tmp-user-data/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

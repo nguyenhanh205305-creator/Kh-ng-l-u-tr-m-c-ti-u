@@ -1,0 +1,3 @@
+[13832:0713/003207.424:INFO:CONSOLE:10015] "LegacyDataMixin will be applied to all legacy elements.
+Set `_legacyUndefinedCheck: true` on element class to enable.", source: https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.YYm_eSCZ8lI.es5.O/am=AAAAAEAAEAASAw/d=1/br=1/rs=AGKMywHYH7b3R5xE0S2UISdIA5spTeSXjQ/m=kevlar_base_module,kevlar_main_module,kevlar_base_sync_mod_chunk (10015)
+[13832:0713/003213.188:INFO:CONSOLE:0] "The resource https://i.ytimg.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.", source: https://www.youtube.com/ (0)
