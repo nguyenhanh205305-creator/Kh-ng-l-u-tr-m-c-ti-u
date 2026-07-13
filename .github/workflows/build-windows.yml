@@ -1,0 +1,96 @@
+name: Build Windows App
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify package.json scripts
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          Write-Host "Package: $($pkg.name)"
+          Write-Host "Scripts: $($pkg.scripts.PSObject.Properties.Name -join ', ')"
+          $scriptNames = $pkg.scripts.PSObject.Properties.Name
+          if ($scriptNames -notcontains 'build:native') {
+            throw "Missing build:native script in package.json"
+          }
+          if ($scriptNames -notcontains 'dist') {
+            throw "Missing dist script in package.json"
+          }
+
+      - name: Build native audio app
+        shell: pwsh
+        run: |
+          if (Test-Path native/CMakeLists.txt) {
+            Write-Host "Building native app with CMake Release..."
+            cmake -S native -B native/build -A x64
+            cmake --build native/build --config Release
+          } else {
+            Write-Host "No native/CMakeLists.txt found; skipping native build."
+          }
+
+      - name: Verify native output
+        shell: pwsh
+        run: |
+          $exe = "native/build/LiveVocalNative_artefacts/Release/LiveVocalNative.exe"
+          if (Test-Path $exe) {
+            Write-Host "Native executable found: $exe"
+          } else {
+            Write-Host "Native executable not found at expected path; continuing to packaging step."
+          }
+
+      - name: Package Electron app for Windows
+        shell: pwsh
+        run: |
+          if (Test-Path package.json) {
+            npm run dist
+          } else {
+            throw "package.json not found"
+          }
+
+      - name: Prepare artifact inputs
+        shell: pwsh
+        run: |
+          $paths = @()
+          if (Test-Path "dist") { $paths += "dist" }
+          if (Test-Path "release") { $paths += "release" }
+          if (Test-Path "out") { $paths += "out" }
+          if (Test-Path "native/build") { $paths += "native/build" }
+          $paths = $paths | Select-Object -Unique
+          Write-Host "Artifact paths:"
+          $paths | ForEach-Object { Write-Host $_ }
+          if ($paths.Count -eq 0) {
+            throw "No packaging output directory found"
+          }
+
+      - name: Upload Windows build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiveSing-Windows-Build
+          path: |
+            dist/
+            release/
+            out/
+            native/build/
+          if-no-files-found: warn
